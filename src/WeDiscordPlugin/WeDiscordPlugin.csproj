@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>WeDiscordPlugin</RootNamespace>
+
+    <!-- Plugin identity. plugin.json is generated from these on build/publish by the WorkflowEngine.Abstraction
+         package's buildTransitive targets - don't add a hand-written one. -->
+    <WorkflowEnginePluginName>discord</WorkflowEnginePluginName>
+    <Version>1.0.0</Version>
+    <Authors>LoQi03</Authors>
+
+    <!-- Catalog metadata (plugin.json manifest v2). Every handler's Type must be listed here and start with "discord-". -->
+    <WorkflowEnginePluginElementTypes>discord-send-message</WorkflowEnginePluginElementTypes>
+    <Description>Post messages (text, embeds, custom name and avatar) to a Discord channel through a channel webhook.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>discord;chat;notification;webhook</PackageTags>
+    <PackageProjectUrl>https://github.com/LoQi03/we_discord_plugin</PackageProjectUrl>
+    <WorkflowEnginePluginIcon>message-circle</WorkflowEnginePluginIcon>
+    <WorkflowEnginePluginIconFile>icon.svg</WorkflowEnginePluginIconFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ExcludeAssets="runtime" is required: the host provides WorkflowEngine.Abstraction.dll at runtime. The version
+         here becomes plugin.json's minAbstractionVersion, so keep it at the oldest SDK this plugin needs. -->
+    <PackageReference Include="WorkflowEngine.Abstraction" Version="1.1.0" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="WeDiscordPlugin.Tests" />
+  </ItemGroup>
+
+</Project>
