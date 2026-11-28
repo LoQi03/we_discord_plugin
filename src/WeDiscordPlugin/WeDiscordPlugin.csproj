@@ -32,4 +32,11 @@
     <InternalsVisibleTo Include="WeDiscordPlugin.Tests" />
   </ItemGroup>
 
+  <!-- An outdated or stale WorkflowEngine.Abstraction package (without its buildTransitive targets) silently
+       produces a plugin without plugin.json. Fail loudly instead. -->
+  <Target Name="WeDiscordCheckManifest" AfterTargets="Publish">
+    <Error Condition="!Exists('$(PublishDir)plugin.json')"
+           Text="plugin.json was not generated in $(PublishDir). The restored WorkflowEngine.Abstraction package has no plugin build targets: clear it from the NuGet cache (~/.nuget/packages/workflowengine.abstraction) and restore again." />
+  </Target>
+
 </Project>
