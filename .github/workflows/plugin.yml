@@ -117,8 +117,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          dotnet wfe-plugin pack "out/$PLUGIN_ID" -o artifacts --readme README.md --changelog CHANGELOG.md
-          dotnet wfe-plugin verify "artifacts/$PLUGIN_ID.${{ steps.version.outputs.version }}.wfplugin"
+          wfe-plugin pack "out/$PLUGIN_ID" -o artifacts --readme README.md --changelog CHANGELOG.md
+          wfe-plugin verify "artifacts/$PLUGIN_ID.${{ steps.version.outputs.version }}.wfplugin"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -183,4 +183,4 @@ jobs:
             echo "::error::Set the WFE_PLUGIN_SOURCE variable and the WFE_PLUGIN_API_KEY secret (see the top of this file)."
             exit 1
           fi
-          dotnet wfe-plugin push "artifacts/$PLUGIN_ID.${{ needs.build.outputs.version }}.wfplugin"
+          wfe-plugin push "artifacts/$PLUGIN_ID.${{ needs.build.outputs.version }}.wfplugin"
