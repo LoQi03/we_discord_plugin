@@ -9,7 +9,7 @@
     <!-- Plugin identity. plugin.json is generated from these on build/publish by the WorkflowEngine.Abstraction
          package's buildTransitive targets - don't add a hand-written one. -->
     <WorkflowEnginePluginName>discord</WorkflowEnginePluginName>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>LoQi03</Authors>
 
     <!-- Catalog metadata (plugin.json manifest v2). Every handler's Type must be listed here and start with "discord-". -->
